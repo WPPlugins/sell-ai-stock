@@ -1,0 +1,749 @@
+/* Sell.AI Stock – admin styles. */
+.sellai-stock-admin .sellai-stock-intro {
+	max-width: 900px;
+	margin: 1em 0;
+}
+
+.sellai-stock-registry input.regular-text {
+	width: 100%;
+	max-width: 260px;
+}
+
+.sellai-stock-registry .sellai-stock-methods {
+	width: 100%;
+	min-width: 200px;
+}
+
+.sellai-stock-registry td,
+.sellai-stock-product-table td {
+	vertical-align: top;
+}
+
+.sellai-stock-center {
+	text-align: center;
+}
+
+.sellai-stock-remove-row {
+	color: #b32d2e;
+	font-size: 20px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.sellai-stock-inline-form {
+	display: inline-block;
+	margin-right: 8px;
+}
+
+.sellai-stock-token {
+	display: inline-block;
+	padding: 4px 8px;
+	font-size: 13px;
+	user-select: all;
+	word-break: break-all;
+}
+
+.sellai-stock-endpoints code {
+	word-break: break-all;
+}
+
+.sellai-stock-code {
+	max-width: 900px;
+	padding: 12px;
+	overflow-x: auto;
+	background: #1d2327;
+	color: #f0f0f1;
+	white-space: pre;
+}
+
+/* Product editor panel */
+#sellai_stock_product_data .sellai-stock-product {
+	padding: 12px;
+}
+
+#sellai_stock_product_data .sellai-stock-product-table input.short {
+	float: none;
+	width: 110px;
+}
+
+.sellai-stock-muted {
+	color: #646970;
+	font-size: 12px;
+}
+
+/* Selector style picker */
+.sellai-stock-style-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 16px;
+	max-width: 1100px;
+	margin-top: 10px;
+}
+
+.sellai-stock-style-option {
+	padding: 12px;
+	border: 2px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.sellai-stock-style-option:has(> .sellai-stock-style-option__title input:checked),
+.sellai-stock-style-option.is-current {
+	border-color: #2271b1;
+}
+
+.sellai-stock-style-option__title {
+	display: block;
+	margin-bottom: 10px;
+	font-weight: 600;
+}
+
+.sellai-stock-style-option__preview {
+	font-size: 14px;
+	pointer-events: none;
+}
+
+.sellai-stock-style-option__preview .sellai-stock-selector {
+	margin: 0;
+}
+
+.sellai-stock-product--variation {
+	padding: 8px 0;
+}
+
+.sellai-stock-product--variation .sellai-stock-variation-title {
+	margin: 0 0 6px;
+}
+
+.sellai-stock-product--variation .sellai-stock-product-table input.short {
+	width: 110px;
+	float: none;
+}
+
+/* Connectors */
+.sellai-stock-block-label {
+	display: block;
+	margin: 0 0 4px;
+}
+
+.sellai-stock-ok {
+	color: #00a32a;
+}
+
+.sellai-stock-err {
+	color: #d63638;
+}
+
+.sellai-stock-code--light {
+	max-height: 320px;
+	background: #f6f7f7;
+	color: #1d2327;
+	white-space: pre-wrap;
+}
+
+.sellai-stock-log code {
+	word-break: break-all;
+}
+
+/* Stock & prices table */
+.sellai-stock-grid-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 1em 0;
+}
+
+/* Room for the arrow of the select (WordPress 7 draws it closer to the text). */
+.sellai-stock-grid-filters select,
+.sellai-stock-csv select {
+	padding-right: 28px;
+}
+
+.sellai-stock-grid-wrap {
+	max-height: 70vh;
+	overflow: auto;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.sellai-stock-grid {
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	white-space: nowrap;
+}
+
+.sellai-stock-grid thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: #f6f7f7;
+	border-bottom: 1px solid #c3c4c7;
+	vertical-align: bottom;
+}
+
+.sellai-stock-grid thead tr:nth-child(2) th {
+	top: 2.6em;
+}
+
+.sellai-stock-grid .sellai-grid-product {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	min-width: 220px;
+	max-width: 320px;
+	background: inherit;
+	white-space: normal;
+}
+
+.sellai-stock-grid thead .sellai-grid-product {
+	z-index: 3;
+}
+
+.sellai-stock-grid tbody tr {
+	background: #fff;
+}
+
+.sellai-stock-grid tbody td {
+	border-bottom: 1px solid #f0f0f1;
+	vertical-align: middle;
+}
+
+.sellai-stock-grid .sellai-grid-wh {
+	text-align: center;
+	border-left: 1px solid #dcdcde;
+}
+
+.sellai-stock-grid .sellai-grid-sub {
+	font-weight: 400;
+	font-size: 12px;
+	color: #646970;
+}
+
+.sellai-stock-grid .sellai-grid-num {
+	text-align: right;
+}
+
+.sellai-stock-grid .sellai-grid-cell input {
+	width: 76px;
+	min-height: 28px;
+	padding: 0 6px;
+}
+
+.sellai-stock-grid .sellai-grid-cell input.sellai-grid-price {
+	width: 90px;
+}
+
+.sellai-stock-grid .is-inactive {
+	opacity: 0.6;
+}
+
+.sellai-stock-grid tr.sellai-grid-parent td {
+	background: #f6f7f7;
+}
+
+.sellai-stock-grid tr.is-variation .sellai-grid-product {
+	padding-left: 28px;
+}
+
+.sellai-stock-grid tr.is-dirty {
+	background: #fcf9e8;
+}
+
+.sellai-stock-grid tr.is-saved {
+	background: #edfaef;
+}
+
+.sellai-stock-grid tr.is-error {
+	background: #fcf0f1;
+}
+
+.sellai-stock-grid-bar {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 0;
+	background: #f0f0f1;
+}
+
+.sellai-stock-grid-pages .page-numbers {
+	padding: 0 4px;
+}
+
+.sellai-stock-grid-status {
+	flex: 1;
+}
+
+.sellai-stock-grid .sellai-grid-cell input::placeholder {
+	color: #a7aaad;
+	font-style: italic;
+	opacity: 1;
+}
+
+/* CSV export / import */
+.sellai-stock-csv {
+	margin: 12px 0;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+
+.sellai-stock-csv .sellai-stock-inline-form {
+	margin: 0 16px 6px 0;
+	vertical-align: middle;
+}
+
+.sellai-stock-csv .description {
+	margin: 4px 0 0;
+}
+
+.sellai-stock-csv-preview h2 {
+	margin: 10px 0 4px;
+}
+
+.sellai-stock-csv-preview details {
+	margin: 8px 0;
+}
+
+.sellai-stock-csv-preview summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.sellai-stock-csv-table {
+	max-width: 960px;
+	margin-top: 6px;
+}
+
+.sellai-stock-csv-errors {
+	max-height: 240px;
+	overflow: auto;
+	margin: 6px 0 0 18px;
+	list-style: disc;
+}
+
+.sellai-stock-csv-actions {
+	margin: 10px 0;
+}
+
+/* Data sources: results */
+.sellai-stock-result {
+	margin: 12px 0 20px;
+	padding: 8px 16px 12px;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	background: #fff;
+}
+
+.sellai-stock-result h3 {
+	margin: 6px 0;
+}
+
+.sellai-stock-result details {
+	margin: 8px 0;
+}
+
+.sellai-stock-result summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.sellai-stock-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.sellai-stock-chip {
+	padding: 2px 10px;
+	border-radius: 12px;
+	background: #f0f0f1;
+}
+
+.sellai-stock-chip--updated {
+	background: #d7f2dc;
+}
+
+.sellai-stock-chip--failed {
+	background: #fcf0f1;
+}
+
+.sellai-stock-chip--not_found {
+	background: #fcf9e8;
+}
+
+.sellai-stock-changes {
+	max-width: 960px;
+	margin-top: 6px;
+}
+
+.sellai-stock-list {
+	max-height: 220px;
+	overflow: auto;
+	margin: 6px 0 0 18px;
+	list-style: disc;
+}
+
+.sellai-stock-unmatched {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	max-height: 160px;
+	overflow: auto;
+}
+
+.sellai-stock-badge {
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f6fc;
+	color: #2271b1;
+}
+
+.sellai-stock-url {
+	word-break: break-all;
+}
+
+/* Data exchange log */
+.sellai-log-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0 16px;
+}
+
+.sellai-log-filters input[type="search"] {
+	min-width: 260px;
+}
+
+.sellai-log-runs {
+	display: grid;
+	gap: 8px;
+	max-width: 980px;
+}
+
+.sellai-run {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 10px 14px;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+	background: #fff;
+}
+
+.sellai-run--warning {
+	border-left-color: #dba617;
+}
+
+.sellai-run--error {
+	border-left-color: #d63638;
+}
+
+.sellai-run--running {
+	border-left-color: #2271b1;
+}
+
+.sellai-run__status {
+	flex: 0 0 130px;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #edfaef;
+	color: #00631d;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.sellai-run--warning .sellai-run__status {
+	background: #fcf9e8;
+	color: #6b5300;
+}
+
+.sellai-run--error .sellai-run__status {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.sellai-run--running .sellai-run__status {
+	background: #f0f6fc;
+	color: #2271b1;
+}
+
+.sellai-run__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.sellai-run__body p {
+	margin: 0 0 4px;
+}
+
+.sellai-run__summary {
+	font-size: 14px;
+}
+
+.sellai-run__error {
+	color: #8a2424;
+}
+
+.sellai-run__hint {
+	display: block;
+	color: #1d2327;
+}
+
+.sellai-log-changes,
+.sellai-log-history {
+	max-width: 980px;
+}
+
+.sellai-log-lines {
+	margin: 0;
+}
+
+.sellai-log-lines li {
+	margin: 0 0 2px;
+}
+
+.sellai-log-field {
+	color: #50575e;
+}
+
+.sellai-log-old {
+	color: #787c82;
+}
+
+.sellai-log-problems {
+	max-width: 980px;
+	margin-left: 18px;
+	list-style: disc;
+}
+
+.sellai-log-box {
+	margin: 0;
+}
+
+.sellai-log-box li {
+	margin: 0 0 8px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.sellai-log-empty {
+	padding: 16px;
+	background: #fff;
+	border: 1px dashed #c3c4c7;
+	max-width: 980px;
+}
+
+@media (max-width: 782px) {
+	.sellai-run {
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.sellai-run__status {
+		flex: none;
+	}
+}
+
+/* Help "?" */
+.sellai-help {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+	cursor: help;
+}
+
+.sellai-help__icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #dcdcde;
+	color: #1d2327;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: center;
+}
+
+.sellai-help:hover .sellai-help__icon,
+.sellai-help:focus .sellai-help__icon {
+	background: #2271b1;
+	color: #fff;
+}
+
+.sellai-help__tip {
+	position: absolute;
+	z-index: 100;
+	top: 22px;
+	left: -8px;
+	display: none;
+	width: 260px;
+	padding: 8px 10px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: left;
+	white-space: normal;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+.sellai-help:hover .sellai-help__tip,
+.sellai-help:focus .sellai-help__tip {
+	display: block;
+}
+
+/* Warehouse codes */
+.sellai-stock-registry .sellai-col-id {
+	display: none;
+}
+
+.sellai-stock-registry.show-ids .sellai-col-id {
+	display: table-cell;
+}
+
+.sellai-wh-id {
+	width: 140px;
+}
+
+.sellai-stock-empty {
+	max-width: 980px;
+	margin: 8px 0 12px;
+	padding: 12px 16px;
+	border: 1px dashed #c3c4c7;
+	background: #fff;
+}
+
+/* Start */
+.sellai-start {
+	max-width: 860px;
+}
+
+.sellai-start__progress {
+	overflow: hidden;
+	height: 10px;
+	margin: 12px 0 4px;
+	border-radius: 5px;
+	background: #dcdcde;
+}
+
+.sellai-start__progress span {
+	display: block;
+	height: 100%;
+	border-radius: 5px;
+	background: #00a32a;
+}
+
+.sellai-start__steps {
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sellai-start__step {
+	display: flex;
+	gap: 14px;
+	margin: 0 0 10px;
+	padding: 14px 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.sellai-start__step.is-next {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.sellai-start__step.is-done {
+	background: #f6f7f7;
+}
+
+.sellai-start__check {
+	flex: 0 0 26px;
+	width: 26px;
+	height: 26px;
+	border: 2px solid #8c8f94;
+	border-radius: 50%;
+	color: #fff;
+	font-weight: 700;
+	line-height: 26px;
+	text-align: center;
+}
+
+.sellai-start__step.is-done .sellai-start__check {
+	border-color: #00a32a;
+	background: #00a32a;
+}
+
+.sellai-start__body h3 {
+	margin: 2px 0 4px;
+}
+
+.sellai-start__body p {
+	margin: 4px 0;
+}
+
+.sellai-start__tips {
+	margin-left: 18px;
+	list-style: disc;
+}
+
+/* Sell.AI Stock Pro */
+.sellai-pro {
+	max-width: 900px;
+}
+
+.sellai-pro__lead {
+	font-size: 14px;
+	max-width: 720px;
+}
+
+.sellai-pro__state {
+	padding: 8px 12px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.sellai-pro__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 12px;
+	margin: 16px 0;
+}
+
+.sellai-pro__card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.sellai-pro__price {
+	font-weight: 600;
+}
+
+.sellai-pro__badge {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 6px;
+	border-radius: 10px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	vertical-align: middle;
+}

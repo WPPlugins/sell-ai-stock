@@ -1,0 +1,1181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Sell.AI Stock 2.0.0\n"
+"Report-Msgid-Bugs-To: https://creatywniwsieci.pl/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sell-ai-stock\n"
+""
+
+#. Plugin Name of the plugin
+msgid "Sell.AI Stock – Multi-Warehouse & Suppliers for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+msgid "Multiple warehouses and suppliers for WooCommerce: separate stock and price per warehouse, customer warehouse choice, one shipping package per warehouse and an authenticated sync API for ERP systems, Baselinker and other integrations."
+msgstr ""
+
+msgid "Warehouse ID of the cart item."
+msgstr ""
+
+msgid "Warehouse name of the cart item."
+msgstr ""
+
+msgid "Warehouses the cart item can be moved to."
+msgstr ""
+
+msgid "Stock and price per warehouse (Sell.AI Stock). Write: a list of { warehouse_id, stock, price } or { replace, warehouses: [...] }."
+msgstr ""
+
+msgid "Add a warehouse first."
+msgstr ""
+
+msgid "The table has one stock and one price column per warehouse."
+msgstr ""
+
+msgid "Add warehouses"
+msgstr ""
+
+msgid "gross"
+msgstr ""
+
+msgid "net"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Name or SKU"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "Warehouses"
+msgstr ""
+
+msgid "All products"
+msgstr ""
+
+msgid "With warehouses"
+msgstr ""
+
+msgid "Without warehouses"
+msgstr ""
+
+msgid "Per page"
+msgstr ""
+
+#. translators: %d: number of products
+msgid "%d per page"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "No warehouses defined yet."
+msgstr ""
+
+msgid "Empty stock = the product is not sold from that warehouse. Empty price = the regular product price. Only changed rows are saved; the WooCommerce stock is updated to the warehouse total. Enter moves to the next row."
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Product price"
+msgstr ""
+
+msgid "inactive"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+#. translators: %s: currency symbol
+msgid "Price (%s)"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "No products found."
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "variable product"
+msgstr ""
+
+#. translators: 1: warehouse, 2: product
+msgid "Stock in %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: warehouse, 2: product
+msgid "Price in %1$s: %2$s"
+msgstr ""
+
+#. translators: %d: number of products
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Your session has expired. Please refresh the page."
+msgstr ""
+
+msgid "Invalid data."
+msgstr ""
+
+msgid "Changed elsewhere after this page was loaded. Reload the page to see the current values."
+msgstr ""
+
+#. translators: %s: warehouse name
+msgid "%s: enter a stock to set a price."
+msgstr ""
+
+#. translators: %s: warehouse name
+msgid "%s: stock and price must be non-negative numbers."
+msgstr ""
+
+msgid "stock"
+msgstr ""
+
+msgid "price"
+msgstr ""
+
+msgid "Stock quantity"
+msgstr ""
+
+msgid "Regular price"
+msgstr ""
+
+msgid "Sale price"
+msgstr ""
+
+#. translators: %s: time difference, e.g. "5 mins"
+msgid "%s ago"
+msgstr ""
+
+msgid "In progress…"
+msgstr ""
+
+msgid "The data could not be fetched, nothing was changed."
+msgstr ""
+
+msgid "The source sent no products."
+msgstr ""
+
+#. translators: %s: number of products
+msgid "%s product changed"
+msgid_plural "%s products changed"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "nothing had to change"
+msgstr ""
+
+#. translators: %s: number of products
+msgid "%s with a problem"
+msgid_plural "%s with a problem"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of codes
+msgid "%s code not found in the shop"
+msgid_plural "%s codes not found in the shop"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of products checked, 2: list like "3 products changed, 1 with a problem"
+msgid "Checked %1$s product: %2$s."
+msgid_plural "Checked %1$s products: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "All good"
+msgstr ""
+
+msgid "Done, needs a look"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "CSV import"
+msgstr ""
+
+msgid "API (your system sent the data)"
+msgstr ""
+
+msgid "Every exchange of stock and prices with your other systems: data sources, data sent to the API and CSV imports. Click a run to see exactly what changed, product by product."
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "All sources"
+msgstr ""
+
+msgid "Only runs that need a look"
+msgstr ""
+
+msgid "Product history"
+msgstr ""
+
+msgid "Product history: name or SKU"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Nothing here yet. Runs of data sources, API syncs and CSV imports will appear here."
+msgstr ""
+
+msgid "Show details"
+msgstr ""
+
+msgid "Whole log"
+msgstr ""
+
+msgid "This run is no longer in the log."
+msgstr ""
+
+msgid "Problems"
+msgstr ""
+
+msgid "What changed"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+#. translators: %d: number of codes
+msgid "Codes not found in the shop (%d)"
+msgstr ""
+
+msgid "The other system has these products, but no product or variation in the shop has this code. If you sell them, add the code (SKU or GTIN) to the product; otherwise you can ignore them."
+msgstr ""
+
+msgid "Nothing had to be changed."
+msgstr ""
+
+msgid "No product matches this search."
+msgstr ""
+
+msgid "No changes from your other systems are logged for this product."
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Stock & prices from your systems"
+msgstr ""
+
+msgid "No changes from data sources, the API or CSV imports yet."
+msgstr ""
+
+msgid "Full history"
+msgstr ""
+
+msgid "Tick the warehouses this product is sold from. When at least one is ticked, the WooCommerce stock is managed automatically as the sum of the warehouse stocks. Leave the price empty to use the regular product price."
+msgstr ""
+
+#. translators: %s: date
+msgid "Last API sync: %s. Manual changes are overwritten by the next sync."
+msgstr ""
+
+msgid "Sold from"
+msgstr ""
+
+msgid "Warehouse"
+msgstr ""
+
+#. translators: 1: currency symbol, 2: "gross" or "net"
+msgid "Price (%1$s, %2$s)"
+msgstr ""
+
+msgid "Not in the warehouse registry — hidden from customers."
+msgstr ""
+
+msgid "Warehouse inactive — hidden from customers."
+msgstr ""
+
+#. translators: %d: total stock
+msgid "Total stock in active warehouses: %d"
+msgstr ""
+
+msgid "The selected warehouse is not available for this product."
+msgstr ""
+
+#. translators: 1: warehouse name, 2: stock in warehouse
+msgid "Warehouse \"%1$s\" has only %2$s in stock (including the quantity already in your cart)."
+msgstr ""
+
+msgid "None of the warehouses has enough stock for the requested quantity."
+msgstr ""
+
+msgid "Change warehouse"
+msgstr ""
+
+msgid "Your order ships from several warehouses"
+msgstr ""
+
+#. translators: 1: number of shipments, 2: warehouse names
+msgid "Products in your cart come from: %2$s. They will be shipped in %1$d separate parcels."
+msgstr ""
+
+#. translators: %s: warehouse names
+msgid "Products in your cart come from: %s."
+msgstr ""
+
+#. translators: 1: product name, 2: warehouse name
+msgid "\"%1$s\" is no longer available from warehouse \"%2$s\". Please change the warehouse or remove the product."
+msgstr ""
+
+#. translators: 1: warehouse name, 2: product name, 3: stock, 4: quantity in cart
+msgid "Warehouse \"%1$s\" has only %3$d pcs of \"%2$s\", but your cart contains %4$s. Please change the quantity or the warehouse."
+msgstr ""
+
+#. translators: %d: number of additional warehouses
+msgid "Shipping from %d additional warehouse"
+msgid_plural "Shipping from %d additional warehouses"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Cart item not found."
+msgstr ""
+
+#. translators: 1: warehouse name, 2: stock
+msgid "Warehouse \"%1$s\" has only %2$d pcs in stock."
+msgstr ""
+
+msgid "Could not change the warehouse."
+msgstr ""
+
+#. translators: %d: number of parcels
+msgid "They will be shipped in %d separate parcels."
+msgstr ""
+
+msgid "The file could not be read."
+msgstr ""
+
+msgid "The first row must contain a \"product_id\" or \"sku\" column."
+msgstr ""
+
+msgid "no stock column"
+msgstr ""
+
+msgid "No warehouse columns found. Use \"stock:WAREHOUSE_ID\" and optionally \"price:WAREHOUSE_ID\" (IDs from the warehouse registry)."
+msgstr ""
+
+msgid "Product not found."
+msgstr ""
+
+msgid "Stock is set on variations, not on the variable product."
+msgstr ""
+
+#. translators: %d: line number
+msgid "Duplicate of line %d."
+msgstr ""
+
+#. translators: %s: warehouse ID
+msgid "%s: stock must be a whole number ≥ 0."
+msgstr ""
+
+#. translators: %s: warehouse ID
+msgid "%s: price must be a number ≥ 0 or empty."
+msgstr ""
+
+#. translators: 1: line number, 2: message
+msgid "Line %1$d: %2$s"
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "The upload folder is not writable."
+msgstr ""
+
+msgid "Choose a CSV file to upload."
+msgstr ""
+
+msgid "Only .csv files can be imported."
+msgstr ""
+
+msgid "The file is larger than 10 MB. Split it into smaller files."
+msgstr ""
+
+msgid "The file could not be saved."
+msgstr ""
+
+msgid "The import has expired. Upload the file again."
+msgstr ""
+
+#. translators: 1: changed products, 2: unchanged, 3: rows with errors
+msgid "Import finished: %1$d products changed, %2$d unchanged, %3$d rows skipped because of errors."
+msgstr ""
+
+msgid "Import cancelled. Nothing was changed."
+msgstr ""
+
+msgid "Separator"
+msgstr ""
+
+msgid "Semicolon ; (Excel in Polish and most of Europe)"
+msgstr ""
+
+msgid "Comma , (Excel in English, Google Sheets)"
+msgstr ""
+
+msgid "Export CSV (filtered products)"
+msgstr ""
+
+msgid "Export CSV (all products)"
+msgstr ""
+
+msgid "CSV file"
+msgstr ""
+
+msgid "Import CSV (preview first)"
+msgstr ""
+
+msgid "Export, edit in a spreadsheet, import. Products are matched by product_id (or sku). Only warehouse columns present in the file are changed; an empty stock removes the product from that warehouse, an empty price means the regular product price."
+msgstr ""
+
+#. translators: %s: file name
+msgid "Import preview: %s"
+msgstr ""
+
+#. translators: 1: rows, 2: products to change, 3: unchanged, 4: errors, 5: warehouses
+msgid "%1$d rows: %2$d products will change, %3$d unchanged, %4$d rows with errors (skipped). Warehouses in the file: %5$s."
+msgstr ""
+
+#. translators: %s: column names
+msgid "Ignored columns (warehouse not in the registry): %s"
+msgstr ""
+
+#. translators: %d: maximum rows
+msgid "Only the first %d rows are read. Split the file to import the rest."
+msgstr ""
+
+#. translators: %d: number of shown changes
+msgid "Changes (first %d)"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Now"
+msgstr ""
+
+msgid "After import"
+msgstr ""
+
+#. translators: %d: number of errors
+msgid "Errors (%d)"
+msgstr ""
+
+#. translators: 1: line, 2: product reference, 3: message
+msgid "Line %1$d (%2$s): %3$s"
+msgstr ""
+
+#. translators: %d: number of products
+msgid "Apply import (%d product)"
+msgid_plural "Apply import (%d products)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Cancel"
+msgstr ""
+
+#. translators: 1: shipping method name, 2: warehouse name
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: product name, 2: warehouse name, 3: quantity, 4: new stock
+msgid "Warehouse stock reduced: %1$s, %2$s −%3$d (now %4$d)."
+msgstr ""
+
+#. translators: 1: product name, 2: warehouse name, 3: quantity, 4: new stock
+msgid "Warehouse stock restored: %1$s, %2$s +%3$d (now %4$d)."
+msgstr ""
+
+#. translators: 1: warehouse name, 2: stock
+msgid "%1$s (stock: %2$d)"
+msgstr ""
+
+#. translators: 1: product name, 2: old warehouse, 3: new warehouse
+msgid "Warehouse changed for %1$s: %2$s → %3$s."
+msgstr ""
+
+msgid "Invalid API token."
+msgstr ""
+
+msgid "Authentication required. Send the API token in the \"Authorization: Bearer\" or \"X-SellAI-Stock-Token\" header."
+msgstr ""
+
+msgid "Field \"warehouses\" must be a non-empty array."
+msgstr ""
+
+#. translators: %d: index in the array
+msgid "Warehouse at index %d needs a valid \"id\" (letters, digits, \"_\", \"-\", \".\")."
+msgstr ""
+
+msgid "Field \"items\" must be a non-empty array."
+msgstr ""
+
+#. translators: %d: maximum number of items
+msgid "Too many items in one request. The maximum is %d."
+msgstr ""
+
+msgid "Add your warehouses or suppliers"
+msgstr ""
+
+#. translators: %d: number of warehouses
+msgid "You have %d warehouse."
+msgid_plural "You have %d warehouses."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "For example \"Main warehouse\" and \"Supplier X\". Just type a name – customers see it on the product page."
+msgstr ""
+
+msgid "Enter stock and prices"
+msgstr ""
+
+msgid "Type them into one table for all products, or export a CSV file, fill it in Excel and import it back."
+msgstr ""
+
+msgid "Open the stock table"
+msgstr ""
+
+msgid "Choose how the warehouse choice looks in your shop"
+msgstr ""
+
+msgid "Five styles with a live preview. Pick the one closest to your theme."
+msgstr ""
+
+msgid "Choose a style"
+msgstr ""
+
+msgid "Sell.AI Stock:"
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps
+msgid "finish the setup – %1$d of %2$d steps done."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "All set – your shop sells from several warehouses."
+msgstr ""
+
+msgid "Everything below can be changed at any time."
+msgstr ""
+
+msgid "Set up in a few minutes"
+msgstr ""
+
+msgid "Follow the steps in order. Nothing here can break your shop: products without warehouses keep working as before."
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+msgid "(done)"
+msgstr ""
+
+msgid "The default look is fine"
+msgstr ""
+
+msgid "Good to know"
+msgstr ""
+
+msgid "When a customer orders, the stock of the warehouse they chose goes down automatically; a cancelled order puts it back."
+msgstr ""
+
+msgid "The WooCommerce stock of a product is always the sum of its warehouses."
+msgstr ""
+
+msgid "Everything your other systems change is listed in the Log tab, in plain words."
+msgstr ""
+
+msgid "Activate Sell.AI Stock Pro"
+msgstr ""
+
+msgid "Enter your licence key"
+msgstr ""
+
+msgid "Get Sell.AI Stock Pro"
+msgstr ""
+
+msgid "Base (Baselinker)"
+msgstr ""
+
+msgid "Paste the API token, choose the catalog, and next to every Base warehouse and price group pick where it goes in the shop. Stock and prices update by themselves."
+msgstr ""
+
+msgid "A file link from a wholesaler"
+msgstr ""
+
+msgid "XML, CSV or JSON from your supplier: paste the link, say which field is what on one example product, and the shop checks the file every hour."
+msgstr ""
+
+msgid "Keep the official Base integration"
+msgstr ""
+
+msgid "Already sending stock to WooCommerce with another integration? Its stock becomes one warehouse and your other warehouses are added on top."
+msgstr ""
+
+msgid "Webhooks"
+msgstr ""
+
+msgid "Stock changes and orders with their warehouse sent to your other systems as they happen."
+msgstr ""
+
+msgid "Let stock and prices update by themselves"
+msgstr ""
+
+msgid "Sell.AI Stock Pro connects your shop to Base and to your wholesalers, so you do not type stock by hand. Everything you set up here keeps working with all free features."
+msgstr ""
+
+msgid "Sell.AI Stock Pro is installed, but its licence is not active (or the trial has ended)."
+msgstr ""
+
+msgid "Sell.AI Stock Pro is installed but not activated."
+msgstr ""
+
+msgid "299 PLN once, licence for 1 shop. 14-day free trial. Lifetime updates, priority e-mail support."
+msgstr ""
+
+msgid "Without Pro you can still enter stock in the \"Stock & prices\" table, import a CSV file or send it through the REST API."
+msgstr ""
+
+msgid "Another integration updates the WooCommerce stock"
+msgstr ""
+
+msgid "With Sell.AI Stock Pro you can keep the official Base integration (or another plugin that writes the WooCommerce stock): its stock becomes one warehouse and your other warehouses are added on top."
+msgstr ""
+
+msgid "Sell.AI Stock – Warehouses"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+#. translators: %d: number of changed rows
+msgid "Save changes (%d)"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "All changes saved."
+msgstr ""
+
+#. translators: %d: number of rows
+msgid "%d rows were not saved (marked red, hover for details)."
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "Warehouses saved."
+msgstr ""
+
+#. translators: %d: number of products and variations
+msgid "The deleted warehouses were removed from %d product."
+msgid_plural "The deleted warehouses were removed from %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A new API token has been generated. The previous token no longer works."
+msgstr ""
+
+msgid "The API token has been revoked. Token-based API access is disabled."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Start here"
+msgstr ""
+
+msgid "Stock & prices"
+msgstr ""
+
+msgid "Data sources"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "API & integrations"
+msgstr ""
+
+msgid "Sell.AI Stock – Warehouses & suppliers"
+msgstr ""
+
+msgid "Locations not covered by your other zones"
+msgstr ""
+
+msgid "automatic"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "e.g. Main warehouse"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "e.g. Ships within 24 h"
+msgstr ""
+
+msgid "No shipping methods configured."
+msgstr ""
+
+msgid "Remove warehouse"
+msgstr ""
+
+#. translators: %s: warehouse name
+msgid "Delete warehouse \"%s\"? After you save, its stock and prices are removed from all products and variations. This cannot be undone."
+msgstr ""
+
+msgid "Add every place you sell from: your own warehouses, shops or suppliers. Just type the name customers should see. Then enter the stock of each product per warehouse in the \"Stock & prices\" tab."
+msgstr ""
+
+msgid "No warehouses yet."
+msgstr ""
+
+msgid "Type the name of your first warehouse below (e.g. \"Main warehouse\") and click \"Save warehouses\"."
+msgstr ""
+
+msgid "Show warehouse codes (needed only for integrations and CSV files)"
+msgstr ""
+
+msgid "Short code other systems and CSV files use for this warehouse. Made from the name automatically; it cannot be changed later."
+msgstr ""
+
+msgid "Name (shown to customers)"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Untick to hide the warehouse from customers for a while (e.g. stocktaking). Its stock is kept."
+msgstr ""
+
+msgid "Shipping info"
+msgstr ""
+
+msgid "Short text shown next to the warehouse on the product page, e.g. \"Ships within 24 h\" or a pickup address."
+msgstr ""
+
+#. translators: %s: currency symbol
+msgid "Minimum order (%s, gross)"
+msgstr ""
+
+msgid "Customers cannot check out until products from this warehouse are worth at least this much. Leave empty for no minimum."
+msgstr ""
+
+msgid "Allowed shipping methods"
+msgstr ""
+
+msgid "Which delivery options customers can choose for parcels from this warehouse. None selected = all of them."
+msgstr ""
+
+msgid "+ Add warehouse"
+msgstr ""
+
+msgid "Shipping methods: none selected = all methods allowed. Hold Ctrl (⌘ on Mac) to select several. Deleting a warehouse (×) also removes its stock from all products; to hide it for a while, untick \"Active\" instead."
+msgstr ""
+
+msgid "Save warehouses"
+msgstr ""
+
+msgid "Shipping"
+msgstr ""
+
+msgid "Separate shipping package (and shipping method choice) per warehouse"
+msgstr ""
+
+msgid "When a customer buys from two warehouses, the order is shipped in two parcels and the customer chooses (and pays for) shipping for each one. Turn it off if you always ship everything together."
+msgstr ""
+
+msgid "Fee per additional warehouse"
+msgstr ""
+
+msgid "Extra amount added to the cart for every warehouse beyond the first, e.g. to cover packing a second parcel."
+msgstr ""
+
+msgid "Added as a cart fee for every warehouse beyond the first. 0 = off."
+msgstr ""
+
+msgid "Reduce the stock of the chosen warehouse when an order reduces stock, and restore it on cancellation"
+msgstr ""
+
+msgid "Show exact stock quantities to customers (otherwise \"In stock\")"
+msgstr ""
+
+msgid "Automatic assignment"
+msgstr ""
+
+msgid "Which warehouse the shop picks by itself when the customer did not choose one (e.g. \"add to cart\" on the shop page)."
+msgstr ""
+
+msgid "First warehouse (registry order) with enough stock"
+msgstr ""
+
+msgid "Cheapest warehouse with enough stock"
+msgstr ""
+
+msgid "Used when a product is added without a warehouse choice (product tiles, quick order forms, \"order again\"). The customer can change it in the cart."
+msgstr ""
+
+msgid "Product tiles"
+msgstr ""
+
+msgid "Open a warehouse picker when a multi-warehouse product is added from a standard WooCommerce product tile"
+msgstr ""
+
+msgid "Theme fine-tuning (only if the picker or the price does not react in your theme)"
+msgstr ""
+
+msgid "Additional add-to-cart button selectors (custom themes):"
+msgstr ""
+
+msgid "CSS selectors of theme buttons that should open the picker as well. The product ID is read from data-product_id, data-product-id or data-id on the button or its container. Leave empty to auto-assign a warehouse for such buttons."
+msgstr ""
+
+msgid "Product page price selector"
+msgstr ""
+
+msgid "Price element updated when the customer picks a warehouse."
+msgstr ""
+
+msgid "Ask your web designer if you are not sure."
+msgstr ""
+
+msgid "Selector style"
+msgstr ""
+
+msgid "How the warehouse choice looks on the product page (the tile picker follows it too). Pick the one closest to your theme, then fine-tune the accent colour and corners."
+msgstr ""
+
+msgid "Corners"
+msgstr ""
+
+msgid "Square"
+msgstr ""
+
+msgid "Rounded"
+msgstr ""
+
+msgid "Extra round"
+msgstr ""
+
+msgid "Accent colour"
+msgstr ""
+
+msgid "Tip: use your theme's button or link colour."
+msgstr ""
+
+msgid "Data exchange log"
+msgstr ""
+
+#. translators: %s: number input
+msgid "Keep the log for %s days"
+msgstr ""
+
+msgid "For developers"
+msgstr ""
+
+msgid "Show the options for developers (API token, webhooks)"
+msgstr ""
+
+msgid "Always shown because an API token or a webhook is in use."
+msgstr ""
+
+msgid "Only needed when a programmer connects another system to your shop."
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Delete all plugin data (warehouses, product stock, settings) when the plugin is deleted"
+msgstr ""
+
+msgid "Main warehouse"
+msgstr ""
+
+msgid "Ships within 24 h"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Ships in 3–5 days"
+msgstr ""
+
+msgid "Outlet"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "Copy the token now — it is shown only once and is stored as a hash."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+#. translators: 1: last 4 characters of the token, 2: date
+msgid "Active token ending in …%1$s, created %2$s."
+msgstr ""
+
+msgid "No token. The API only accepts logged-in users / application passwords with the \"manage_woocommerce\" capability."
+msgstr ""
+
+msgid "Generate a new token? The current token stops working immediately."
+msgstr ""
+
+msgid "Regenerate token"
+msgstr ""
+
+msgid "Generate token"
+msgstr ""
+
+msgid "Revoke the token? Integrations using it will stop working."
+msgstr ""
+
+msgid "Revoke token"
+msgstr ""
+
+msgid "Endpoints"
+msgstr ""
+
+msgid "Connection and authentication test"
+msgstr ""
+
+msgid "List warehouses"
+msgstr ""
+
+msgid "Create or update warehouses"
+msgstr ""
+
+msgid "Read stock and prices of one product"
+msgstr ""
+
+msgid "Bulk upsert of stock and prices by SKU or product ID (idempotent)"
+msgstr ""
+
+msgid "WooCommerce REST API: field \"sellai_stock\" (WooCommerce API keys)"
+msgstr ""
+
+msgid "Send the token in the \"X-SellAI-Stock-Token\" header (recommended: some hosts strip the Authorization header) or as \"Authorization: Bearer <token>\". The full payload schema and error codes are described in the plugin README."
+msgstr ""
+
+msgid "Example"
+msgstr ""
+
+msgid "Last sync"
+msgstr ""
+
+#. translators: 1: date, 2: received, 3: updated, 4: unchanged, 5: skipped, 6: failed
+msgid "%1$s — received %2$d, updated %3$d, unchanged %4$d, skipped %5$d, failed %6$d."
+msgstr ""
+
+msgid "Item must be a JSON object."
+msgstr ""
+
+msgid "Stock can be set on simple products and variations only (send the variation SKU or ID instead of the parent)."
+msgstr ""
+
+msgid "Timestamp must be a Unix time or an ISO 8601 date."
+msgstr ""
+
+msgid "A newer update has already been applied to this product."
+msgstr ""
+
+msgid "Field \"warehouses\" must be an array."
+msgstr ""
+
+msgid "Each warehouse entry must be a JSON object."
+msgstr ""
+
+msgid "Each warehouse entry needs a \"warehouse_id\"."
+msgstr ""
+
+#. translators: %s: warehouse ID
+msgid "Unknown warehouse \"%s\". Create it first or send create_missing_warehouses=true."
+msgstr ""
+
+#. translators: %s: warehouse ID
+msgid "Warehouse \"%s\": \"stock\" must be a number."
+msgstr ""
+
+#. translators: %s: warehouse ID
+msgid "Warehouse \"%s\": \"price\" must be a non-negative number or null."
+msgstr ""
+
+msgid "The \"sku\" and \"product_id\" point to different products."
+msgstr ""
+
+msgid "Send \"sku\" or \"product_id\"."
+msgstr ""
+
+msgid "Choose a warehouse"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Decrease quantity"
+msgstr ""
+
+msgid "Increase quantity"
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "Added to cart"
+msgstr ""
+
+msgid "Out of stock"
+msgstr ""
+
+#. translators: %s: quantity
+msgid "%s pcs"
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+#. translators: %s: quantity
+msgid "%s in stock"
+msgstr ""
+
+#. translators: %s: formatted minimum order value
+msgid "Minimum order value from this warehouse: %s"
+msgstr ""
+
+msgid "Orders from several warehouses are shipped as separate parcels."
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Compact list"
+msgstr ""
+
+msgid "Buttons"
+msgstr ""
+
+msgid "Drop-down"
+msgstr ""
+
+msgid "Minimal (theme look)"
+msgstr ""
+
+msgid "On backorder"
+msgstr ""
+
+msgid "Ships from:"
+msgstr ""
+
+msgid "Availability — choose where to order from:"
+msgstr ""
+
+msgid "This product cannot be purchased."
+msgstr ""
+
+msgid "Could not add the product to the cart."
+msgstr ""
+
+msgid "Other products"
+msgstr ""
+
+#. translators: %s: warehouse name
+msgid "Shipment from: %s"
+msgstr ""
+
+#. translators: 1: warehouse name, 2: minimum value, 3: missing amount
+msgid "The minimum order value for warehouse \"%1$s\" is %2$s. Add products worth %3$s more."
+msgstr ""
+
+msgid "The run did not finish (the server stopped it)."
+msgstr ""
+
+msgid "WooCommerce REST API"
+msgstr ""
+
+msgid "WP-CLI command"
+msgstr ""
+
+msgid "Integration (PHP)"
+msgstr ""
+
+msgid "started by hand"
+msgstr ""
+
+msgid "on schedule"
+msgstr ""
+
+msgid "by an API call"
+msgstr ""
+
+msgid "by a server command"
+msgstr ""
+
+msgid "The system refused the login data. Check the API key / password in the source settings."
+msgstr ""
+
+msgid "The address does not exist. Check the address in the source settings."
+msgstr ""
+
+msgid "The system limits how often it can be asked. Run the source less often."
+msgstr ""
+
+msgid "The other system has a temporary problem. The next run will try again; if it repeats, contact its administrator."
+msgstr ""
+
+msgid "The system did not answer in time. It may be overloaded or the file is very large; try again later."
+msgstr ""
+
+msgid "The server name cannot be found. Check the address."
+msgstr ""
+
+msgid "The data has a different format than expected. Open the source and fetch a sample to check it."
+msgstr ""
+
+msgid "Sell.AI Stock requires WooCommerce to be installed and active."
+msgstr ""

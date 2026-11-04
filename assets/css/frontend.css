@@ -1,0 +1,719 @@
+/**
+ * Sell.AI Stock – storefront styles.
+ * Themes can override the custom properties below.
+ */
+:root {
+	--sellai-stock-accent: #2271b1;
+	--sellai-stock-text: inherit;
+	--sellai-stock-muted: #6b7280;
+	--sellai-stock-border: #e5e7eb;
+	--sellai-stock-surface: #fff;
+	--sellai-stock-subtle: #f9fafb;
+	--sellai-stock-radius: 10px;
+}
+
+/* ─── Product page: selector ─── */
+.sellai-stock-selector {
+	flex-basis: 100%;
+	width: 100%;
+	margin: 0 0 1.25em;
+	padding: 1em;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: calc(var(--sellai-stock-radius) + 4px);
+	background: var(--sellai-stock-subtle);
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.sellai-stock-selector__label {
+	float: left; /* Makes the legend behave like a block inside the fieldset. */
+	width: 100%;
+	margin: 0 0 0.75em;
+	padding: 0;
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-selector__grid {
+	clear: both;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 0.5em;
+}
+
+/* ─── Warehouse card (product page + dialog) ─── */
+/* Two classes so generic theme rules like "fieldset label { display: block }" do not win. */
+.sellai-stock-selector .sellai-stock-card,
+.sellai-stock-modal__list .sellai-stock-card,
+.sellai-stock-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	margin: 0;
+	padding: 0.75em 1em;
+	border: 1.5px solid var(--sellai-stock-border);
+	border-radius: var(--sellai-stock-radius);
+	background: var(--sellai-stock-surface);
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	user-select: none;
+}
+
+/* Visually hidden but focusable; !important because themes style radio inputs aggressively. */
+.sellai-stock-card .sellai-stock-card__input {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: 1px !important;
+	height: 1px !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	opacity: 0 !important;
+	clip-path: inset(50%) !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	pointer-events: none;
+}
+
+.sellai-stock-card__radio {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--sellai-stock-border);
+	border-radius: 50%;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+.sellai-stock-card__radio::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--sellai-stock-accent);
+	transform: scale(0);
+	transition: transform 0.15s ease;
+}
+
+.sellai-stock-card:hover:not(.is-unavailable) {
+	border-color: var(--sellai-stock-accent);
+}
+
+.sellai-stock-card.is-selected,
+.sellai-stock-card:has(.sellai-stock-card__input:checked) {
+	border-color: var(--sellai-stock-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--sellai-stock-accent) 18%, transparent);
+}
+
+.sellai-stock-card.is-selected .sellai-stock-card__radio,
+.sellai-stock-card:has(.sellai-stock-card__input:checked) .sellai-stock-card__radio {
+	border-color: var(--sellai-stock-accent);
+}
+
+.sellai-stock-card.is-selected .sellai-stock-card__radio::after,
+.sellai-stock-card:has(.sellai-stock-card__input:checked) .sellai-stock-card__radio::after {
+	transform: scale(1);
+}
+
+.sellai-stock-card:has(.sellai-stock-card__input:focus-visible) {
+	outline: 2px solid var(--sellai-stock-accent);
+	outline-offset: 2px;
+}
+
+.sellai-stock-card.is-unavailable {
+	opacity: 0.5;
+	cursor: not-allowed;
+	background: var(--sellai-stock-subtle);
+}
+
+.sellai-stock-card__info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.sellai-stock-card__name {
+	font-size: 0.9em;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.sellai-stock-card__price {
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.sellai-stock-card__price .woocommerce-Price-amount {
+	font-weight: 700;
+}
+
+.sellai-stock-card__shipping,
+.sellai-stock-single__shipping {
+	font-size: 0.75em;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-badge {
+	flex-shrink: 0;
+	padding: 3px 8px;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: 999px;
+	font-size: 0.75em;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.sellai-stock-badge.is-in {
+	border-color: color-mix(in srgb, var(--sellai-stock-accent) 35%, transparent);
+	background: color-mix(in srgb, var(--sellai-stock-accent) 10%, #fff);
+	color: var(--sellai-stock-accent);
+}
+
+.sellai-stock-badge.is-out {
+	background: var(--sellai-stock-subtle);
+	color: var(--sellai-stock-muted);
+}
+
+/* ─── Product page: single warehouse ─── */
+.sellai-stock-single {
+	flex-basis: 100%;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	width: 100%;
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: var(--sellai-stock-radius);
+	background: var(--sellai-stock-subtle);
+	box-sizing: border-box;
+	font-size: 0.9em;
+}
+
+.sellai-stock-single__icon {
+	display: flex;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-single__label {
+	flex-shrink: 0;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-single__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sellai-stock-single__name {
+	font-weight: 600;
+}
+
+/* ─── Style variants ───
+ * cards (default above) · list · pills · dropdown · minimal
+ */
+.sellai-stock-selector__details {
+	clear: both;
+	margin: 0.6em 0 0;
+	font-size: 0.8em;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-selector__details:empty {
+	display: none;
+}
+
+/* List: one column, rows separated by lines. */
+.sellai-stock-selector.sellai-stock-style-list {
+	padding: 0;
+	background: var(--sellai-stock-surface);
+	overflow: hidden;
+	border-radius: var(--sellai-stock-radius);
+}
+
+.sellai-stock-selector.sellai-stock-style-list .sellai-stock-selector__label {
+	margin: 0;
+	padding: 0.75em 1em;
+	border-bottom: 1px solid var(--sellai-stock-border);
+	background: var(--sellai-stock-subtle);
+}
+
+.sellai-stock-style-list .sellai-stock-selector__grid,
+.sellai-stock-modal__list.sellai-stock-style-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+.sellai-stock-style-list .sellai-stock-card {
+	border: 0;
+	border-bottom: 1px solid var(--sellai-stock-border);
+	border-radius: 0;
+	box-shadow: none !important;
+}
+
+.sellai-stock-style-list .sellai-stock-card:last-child {
+	border-bottom: 0;
+}
+
+.sellai-stock-modal__list.sellai-stock-style-list {
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: var(--sellai-stock-radius);
+	overflow: hidden;
+}
+
+.sellai-stock-style-list .sellai-stock-card__info {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.75em;
+}
+
+.sellai-stock-style-list .sellai-stock-card__price {
+	margin-left: auto;
+	order: 2;
+}
+
+.sellai-stock-style-list .sellai-stock-card__shipping {
+	flex-basis: 100%;
+	order: 3;
+}
+
+.sellai-stock-style-list .sellai-stock-card.is-selected,
+.sellai-stock-style-list .sellai-stock-card:has(.sellai-stock-card__input:checked) {
+	background: color-mix(in srgb, var(--sellai-stock-accent) 6%, var(--sellai-stock-surface));
+}
+
+/* Pills: compact buttons; shipping info and stock move to the details line. */
+.sellai-stock-selector.sellai-stock-style-pills {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.sellai-stock-style-pills .sellai-stock-selector__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+
+.sellai-stock-style-pills .sellai-stock-card {
+	gap: 0.5em;
+	padding: 0.5em 0.9em;
+	border-radius: max(var(--sellai-stock-radius), 6px);
+}
+
+.sellai-stock-style-pills .sellai-stock-card__radio,
+.sellai-stock-style-pills .sellai-stock-card__shipping,
+.sellai-stock-style-pills .sellai-stock-badge {
+	display: none;
+}
+
+.sellai-stock-style-pills .sellai-stock-card__info {
+	flex-direction: row;
+	align-items: baseline;
+	gap: 0.5em;
+}
+
+.sellai-stock-style-pills .sellai-stock-card__price {
+	font-size: 0.85em;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-style-pills .sellai-stock-card.is-selected,
+.sellai-stock-style-pills .sellai-stock-card:has(.sellai-stock-card__input:checked) {
+	background: var(--sellai-stock-accent);
+	border-color: var(--sellai-stock-accent);
+	color: #fff;
+}
+
+.sellai-stock-style-pills .sellai-stock-card.is-selected .sellai-stock-card__price,
+.sellai-stock-style-pills .sellai-stock-card:has(.sellai-stock-card__input:checked) .sellai-stock-card__price {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.sellai-stock-style-pills .sellai-stock-card.is-unavailable {
+	text-decoration: line-through;
+}
+
+/* Drop-down: native select, inherits the theme's form styling. */
+.sellai-stock-selector.sellai-stock-style-dropdown {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.sellai-stock-style-dropdown .sellai-stock-selector__label {
+	float: none;
+	display: block;
+	margin-bottom: 0.4em;
+}
+
+.sellai-stock-style-dropdown .sellai-stock-select {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* Minimal: no boxes, plain radios, theme typography. */
+.sellai-stock-selector.sellai-stock-style-minimal,
+.sellai-stock-single.sellai-stock-style-minimal {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.sellai-stock-style-minimal .sellai-stock-selector__label {
+	text-transform: none;
+	letter-spacing: normal;
+	font-size: 0.9em;
+	color: inherit;
+}
+
+.sellai-stock-style-minimal .sellai-stock-selector__grid,
+.sellai-stock-modal__list.sellai-stock-style-minimal {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+}
+
+.sellai-stock-style-minimal .sellai-stock-card {
+	padding: 0.35em 0;
+	border: 0;
+	border-radius: 0;
+	background: none !important;
+	box-shadow: none !important;
+}
+
+.sellai-stock-style-minimal .sellai-stock-card__info {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.6em;
+}
+
+.sellai-stock-style-minimal .sellai-stock-card__name {
+	font-weight: 400;
+}
+
+.sellai-stock-style-minimal .sellai-stock-card.is-selected .sellai-stock-card__name,
+.sellai-stock-style-minimal .sellai-stock-card:has(.sellai-stock-card__input:checked) .sellai-stock-card__name {
+	font-weight: 600;
+}
+
+.sellai-stock-style-minimal .sellai-stock-badge {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: 400;
+}
+
+/* ─── Cart / checkout ─── */
+.sellai-stock-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75em;
+	margin: 0 0 1.25em;
+	padding: 1em 1.25em;
+	border-left: 3px solid var(--sellai-stock-accent);
+	border-radius: var(--sellai-stock-radius);
+	background: color-mix(in srgb, var(--sellai-stock-accent) 7%, #fff);
+	grid-column: 1 / -1;
+}
+
+.sellai-stock-notice svg {
+	flex-shrink: 0;
+	margin-top: 2px;
+	color: var(--sellai-stock-accent);
+}
+
+.sellai-stock-notice__title {
+	display: block;
+	margin-bottom: 0.25em;
+	font-size: 0.9em;
+}
+
+.sellai-stock-notice__text {
+	margin: 0;
+	font-size: 0.9em;
+	line-height: 1.5;
+}
+
+/* Link-style button: !important on visual props because themes style every <button>. */
+.sellai-stock-change-btn {
+	display: block !important;
+	width: auto !important;
+	min-height: 0 !important;
+	margin: 0.25em 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--sellai-stock-accent) !important;
+	font-size: 0.8em !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	text-decoration: underline !important;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+.sellai-stock-change-btn:hover,
+.sellai-stock-change-btn:focus-visible {
+	text-decoration: none !important;
+}
+
+.sellai-stock-rate-info {
+	display: block;
+	margin-top: 4px;
+	font-size: 0.8em;
+	line-height: 1.5;
+	color: var(--sellai-stock-muted);
+}
+
+/* ─── Dialog ─── */
+.sellai-stock-modal-open,
+.sellai-stock-modal-open body {
+	overflow: hidden;
+}
+
+.sellai-stock-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+}
+
+.sellai-stock-modal[hidden] {
+	display: none;
+}
+
+@media (min-width: 600px) {
+	.sellai-stock-modal {
+		align-items: center;
+	}
+}
+
+.sellai-stock-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.sellai-stock-modal__panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	width: 100%;
+	max-width: 520px;
+	max-height: 90vh;
+	overflow-y: auto;
+	padding: 1.25em;
+	border-radius: 16px 16px 0 0;
+	background: #fff;
+	box-sizing: border-box;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+	color: #111827;
+}
+
+@media (min-width: 600px) {
+	.sellai-stock-modal__panel {
+		border-radius: 16px;
+	}
+}
+
+.sellai-stock-modal__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1em;
+}
+
+.sellai-stock-modal__eyebrow {
+	margin: 0 0 0.25em;
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-modal__title {
+	margin: 0;
+	font-size: 1.05em;
+	line-height: 1.35;
+}
+
+.sellai-stock-modal__close {
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--sellai-stock-subtle);
+	color: inherit;
+	font-size: 1.4em;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.sellai-stock-modal__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+.sellai-stock-modal__min,
+.sellai-stock-modal__multi {
+	margin: 0;
+	font-size: 0.8em;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-modal__error {
+	margin: 0;
+	padding: 0.6em 0.8em;
+	border-radius: 8px;
+	background: #fef2f2;
+	color: #b91c1c;
+	font-size: 0.85em;
+}
+
+.sellai-stock-modal__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75em;
+	padding-top: 0.75em;
+	border-top: 1px solid var(--sellai-stock-border);
+}
+
+.sellai-stock-modal__qty {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.sellai-stock-modal__qty[hidden] {
+	display: none;
+}
+
+.sellai-stock-modal__qty-label {
+	margin-right: 0.25em;
+	font-size: 0.85em;
+}
+
+.sellai-stock-modal__qty-btn {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+	cursor: pointer;
+}
+
+.sellai-stock-modal__qty-input {
+	width: 60px;
+	height: 32px;
+	padding: 0 4px;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: 8px;
+	text-align: center;
+	-moz-appearance: textfield;
+}
+
+.sellai-stock-modal__qty-input::-webkit-inner-spin-button,
+.sellai-stock-modal__qty-input::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.sellai-stock-modal__submit {
+	margin-left: auto;
+	padding: 0.7em 1.4em;
+	border: 0;
+	border-radius: 8px;
+	background: var(--sellai-stock-accent);
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.sellai-stock-modal__submit:disabled,
+.sellai-stock-modal__submit.is-loading {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.sellai-stock-style-minimal .sellai-stock-card__shipping {
+	flex-basis: 100%;
+}
+
+/* ─── Cart & Checkout blocks panel ─── */
+.sellai-stock-blocks {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	padding: 0.75em 0;
+}
+
+.sellai-stock-blocks .sellai-stock-notice {
+	margin: 0;
+}
+
+.sellai-stock-blocks__heading {
+	margin: 0;
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sellai-stock-muted);
+}
+
+.sellai-stock-blocks__item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.sellai-stock-blocks__name {
+	font-size: 0.9em;
+}
+
+.sellai-stock-blocks .sellai-stock-select {
+	width: 100%;
+	padding: 0.4em 0.5em;
+	border: 1px solid var(--sellai-stock-border);
+	border-radius: var(--sellai-stock-radius);
+	background: #fff;
+	font-size: 0.9em;
+}
