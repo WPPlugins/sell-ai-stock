@@ -2,12 +2,12 @@
 Contributors: creatywniwsiecipl
 Tags: woocommerce, multi warehouse, inventory, stock, suppliers
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.6
-WC tested up to: 11.2
-Stable tag: 2.0.0
+WC tested up to: 11.3
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,7 @@ Everything above is free and complete. The separate Sell.AI Stock Pro add-on (so
 * Wholesaler files (XML, CSV, JSON) with field mapping and a schedule.
 * Compatibility mode for the official Base integration.
 * Signed outgoing webhooks for stock changes and orders.
+* Delivery time per warehouse ("Ships today – order within 2 h", "Ships tomorrow · delivery Thu, 12 Nov") counted from the cut-off hour, dispatch days and Polish public holidays, shown on the product page and in the cart and saved with the order.
 
 The "Data sources" tab of this plugin shows what the add-on does when it is not installed. Nothing of the add-on is included in this plugin.
 
@@ -93,6 +94,10 @@ This plugin does not connect to any external service and sends no data anywhere.
 The "Data sources" tab links to the page of the Sell.AI Stock Pro add-on on trysellai.com; nothing is loaded from that site.
 
 == Changelog ==
+
+= 2.1.0 =
+* Extension points for the delivery times of the Pro add-on: a filter for the public warehouse data of a product (shipping text) and extra columns in the product warehouse table.
+* The "Data sources" tab lists delivery times among the Pro features.
 
 = 2.0.0 =
 * The Base (Baselinker) connector, wholesaler files (data sources), the compatibility mode for another stock integration and webhooks moved to the new Sell.AI Stock Pro add-on. Their settings and sources are kept: install the add-on to use them again.

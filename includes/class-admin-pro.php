@@ -97,6 +97,10 @@ final class SellAI_Stock_Admin_Pro {
 				__( 'Already sending stock to WooCommerce with another integration? Its stock becomes one warehouse and your other warehouses are added on top.', 'sell-ai-stock' ),
 			),
 			array(
+				__( 'Delivery date at every warehouse', 'sell-ai-stock' ),
+				__( '"Ships today – order within 2 h" or "Ships tomorrow, delivery Thursday", counted from your cut-off hour, working days and public holidays. Shown on the product page, in the cart and in the order e-mail.', 'sell-ai-stock' ),
+			),
+			array(
 				__( 'Webhooks', 'sell-ai-stock' ),
 				__( 'Stock changes and orders with their warehouse sent to your other systems as they happen.', 'sell-ai-stock' ),
 			),

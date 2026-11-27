@@ -100,7 +100,7 @@ final class SellAI_Stock_Frontend {
 	 */
 	public static function public_entry( $product, array $wh ) {
 		$price = null === $wh['price'] ? (float) $product->get_price() : (float) $wh['price'];
-		return array(
+		$entry = array(
 			'id'           => $wh['id'],
 			'name'         => $wh['name'],
 			'stock'        => (int) $wh['stock'],
@@ -110,6 +110,34 @@ final class SellAI_Stock_Frontend {
 			'shippingInfo' => $wh['shipping_info'],
 			'minOrderHtml' => $wh['min_order'] > 0 ? wc_price( $wh['min_order'] ) : '',
 		);
+
+		/**
+		 * Filters the public data of one warehouse of a product (product page selector,
+		 * tile picker, cart). Add-ons may change "shippingInfo" (plain text) and set
+		 * "shippingEta" (string or array, printed as the data-sellai-eta attribute next
+		 * to the shipping text so a script can keep it up to date on cached pages).
+		 *
+		 * @since 2.1.0
+		 *
+		 * @param array      $entry   Entry.
+		 * @param WC_Product $product Product or variation.
+		 * @param array      $wh      Warehouse data of the product (id, name, stock, price, shipping_info, min_order).
+		 */
+		return (array) apply_filters( 'sellai_stock_public_entry', $entry, $product, $wh );
+	}
+
+	/**
+	 * Attribute with the add-on data of the shipping text (see sellai_stock_public_entry).
+	 *
+	 * @param array $wh Entry.
+	 * @return string Attribute with a leading space, or "".
+	 */
+	private static function eta_attr( array $wh ) {
+		if ( empty( $wh['shippingEta'] ) ) {
+			return '';
+		}
+		$value = is_string( $wh['shippingEta'] ) ? $wh['shippingEta'] : (string) wp_json_encode( $wh['shippingEta'] );
+		return ' data-sellai-eta="' . esc_attr( $value ) . '"';
 	}
 
 	/**
@@ -212,7 +240,7 @@ final class SellAI_Stock_Frontend {
 				<span class="sellai-stock-single__body">
 					<span class="sellai-stock-single__name"><?php echo esc_html( $wh['name'] ); ?></span>
 					<?php if ( '' !== $wh['shippingInfo'] ) : ?>
-						<span class="sellai-stock-single__shipping"><?php echo esc_html( $wh['shippingInfo'] ); ?></span>
+						<span class="sellai-stock-single__shipping"<?php echo self::eta_attr( $wh ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in eta_attr(). ?>><?php echo esc_html( $wh['shippingInfo'] ); ?></span>
 					<?php endif; ?>
 				</span>
 				<span class="sellai-stock-badge <?php echo $wh['stock'] > 0 ? 'is-in' : 'is-out'; ?>"><?php echo esc_html( $wh['stockLabel'] ); ?></span>
@@ -270,7 +298,7 @@ final class SellAI_Stock_Frontend {
 							<span class="sellai-stock-card__name"><?php echo esc_html( $wh['name'] ); ?></span>
 							<span class="sellai-stock-card__price"><?php echo wp_kses_post( $wh['priceHtml'] ); ?></span>
 							<?php if ( '' !== $wh['shippingInfo'] ) : ?>
-								<span class="sellai-stock-card__shipping"><?php echo esc_html( $wh['shippingInfo'] ); ?></span>
+								<span class="sellai-stock-card__shipping"<?php echo self::eta_attr( $wh ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in eta_attr(). ?>><?php echo esc_html( $wh['shippingInfo'] ); ?></span>
 							<?php endif; ?>
 						</span>
 						<span class="sellai-stock-badge <?php echo $wh['stock'] > 0 ? 'is-in' : 'is-out'; ?>"><?php echo esc_html( $wh['stockLabel'] ); ?></span>
@@ -297,6 +325,7 @@ final class SellAI_Stock_Frontend {
 			esc_attr( $wh['priceHtml'] ),
 			esc_attr( self::details_text( $wh ) )
 		);
+		echo self::eta_attr( $wh ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in eta_attr().
 	}
 
 	/**

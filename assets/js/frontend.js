@@ -415,7 +415,11 @@
 			price.innerHTML = wh.priceHtml; // Server-generated wc_price() markup.
 			info.appendChild( price );
 			if ( wh.shippingInfo ) {
-				info.appendChild( el( 'span', 'sellai-stock-card__shipping', wh.shippingInfo ) );
+				var ship = el( 'span', 'sellai-stock-card__shipping', wh.shippingInfo );
+				if ( wh.shippingEta ) {
+					ship.setAttribute( 'data-sellai-eta', typeof wh.shippingEta === 'string' ? wh.shippingEta : JSON.stringify( wh.shippingEta ) );
+				}
+				info.appendChild( ship );
 			}
 
 			var badgeText = wh.stock > 0 ? ( cfg.showStockQty ? sprintf( t( 'inStockQty' ), wh.stock ) : t( 'inStock' ) ) : t( 'outOfStock' );
@@ -428,6 +432,7 @@
 			modal.list.appendChild( label );
 		} );
 		onPick();
+		document.dispatchEvent( new CustomEvent( 'sellai_stock_rendered', { detail: { root: modal.list } } ) );
 	}
 
 	function openModal( product, options ) {

@@ -154,6 +154,16 @@ final class SellAI_Stock_Admin_Product {
 						}
 						?>
 					</th>
+					<?php
+					/**
+					 * Extra column headers of the product warehouse table.
+					 *
+					 * @since 2.1.0
+					 *
+					 * @param int $product_id Product or variation ID.
+					 */
+					do_action( 'sellai_stock_product_table_head', $product_id );
+					?>
 				</tr>
 			</thead>
 			<tbody>
@@ -174,6 +184,20 @@ final class SellAI_Stock_Admin_Product {
 						</td>
 						<td><input type="number" name="<?php echo esc_attr( $key ); ?>[stock]" value="<?php echo esc_attr( null !== $entry ? (string) $entry['stock'] : '' ); ?>" min="0" step="1" class="short"></td>
 						<td><input type="text" name="<?php echo esc_attr( $key ); ?>[price]" value="<?php echo esc_attr( null !== $entry && null !== $entry['price'] ? wc_format_localized_price( $entry['price'] ) : '' ); ?>" class="short" inputmode="decimal" placeholder="<?php echo esc_attr( '' !== $base_price ? wc_format_localized_price( $base_price ) : '' ); ?>"></td>
+						<?php
+						/**
+						 * Extra cells of one warehouse row of the product table. Inputs named
+						 * "{$key}[…]" arrive with the product form; the free plugin ignores
+						 * fields it does not know.
+						 *
+						 * @since 2.1.0
+						 *
+						 * @param string $id         Warehouse ID.
+						 * @param string $key        Input name prefix of the row.
+						 * @param int    $product_id Product or variation ID.
+						 */
+						do_action( 'sellai_stock_product_table_cells', (string) $id, $key, $product_id );
+						?>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>

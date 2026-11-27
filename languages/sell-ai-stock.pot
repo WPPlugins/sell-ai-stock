@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sell.AI Stock 2.0.0\n"
+"Project-Id-Version: Sell.AI Stock 2.1.0\n"
 "Report-Msgid-Bugs-To: https://creatywniwsieci.pl/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -644,6 +644,12 @@ msgid "Keep the official Base integration"
 msgstr ""
 
 msgid "Already sending stock to WooCommerce with another integration? Its stock becomes one warehouse and your other warehouses are added on top."
+msgstr ""
+
+msgid "Delivery date at every warehouse"
+msgstr ""
+
+msgid "\"Ships today – order within 2 h\" or \"Ships tomorrow, delivery Thursday\", counted from your cut-off hour, working days and public holidays. Shown on the product page, in the cart and in the order e-mail."
 msgstr ""
 
 msgid "Webhooks"

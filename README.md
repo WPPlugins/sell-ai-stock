@@ -10,7 +10,7 @@ Sell products from several warehouses or suppliers in WooCommerce. Each warehous
 
 **Sell.AI Stock** (this plugin, free, for WordPress.org) is complete on its own: warehouses, per-warehouse stock and prices, the warehouse choice, split shipping, orders, the stock table, CSV import/export, the data exchange log, the REST API and WP-CLI.
 
-**Sell.AI Stock Pro** (paid add-on, 299 PLN once per shop, 14-day trial, folder `pro/` of this repository, built with `bin/build-pro-zip.sh`) adds the sections marked **(Pro)** below: the Base (Baselinker) connector, wholesaler files (data sources), the compatibility mode for another stock integration and webhooks. It needs the free plugin, checks its licence on the Sell.AI licence server (`trysellai.com/sellai-license/`, product `sell-ai-stock-pro`) and gets updates from there (`update.php`). Without a valid licence or trial its features pause; settings and sources are kept.
+**Sell.AI Stock Pro** (paid add-on, 299 PLN once per shop, 14-day trial, folder `pro/` of this repository, built with `bin/build-pro-zip.sh`) adds the sections marked **(Pro)** below: the Base (Baselinker) connector, wholesaler files (data sources), the compatibility mode for another stock integration, webhooks and delivery times per warehouse. It needs the free plugin, checks its licence on the Sell.AI licence server (`trysellai.com/sellai-license/`, product `sell-ai-stock-pro`) and gets updates from there (`update.php`). Without a valid licence or trial its features pause; settings and sources are kept.
 
 ---
 
@@ -24,15 +24,16 @@ Sell products from several warehouses or suppliers in WooCommerce. Each warehous
 6. [Universal connector – overview](#universal-connector--overview)
 7. [REST API for integrators](#rest-api-for-integrators)
 8. [WooCommerce REST API compatibility](#woocommerce-rest-api-compatibility)
-9. [Outgoing webhooks](#outgoing-webhooks)
-10. [Data sources (pull)](#data-sources-pull)
-11. [Data exchange log](#data-exchange-log)
-12. [CSV export and import](#csv-export-and-import)
-13. [WP-CLI and system cron](#wp-cli-and-system-cron)
-14. [PHP API and hooks for adapters](#php-api-and-hooks-for-adapters)
-15. [Data reference](#data-reference)
-16. [Limitations and roadmap](#limitations-and-roadmap)
-17. [Polski – szybki start](#polski--szybki-start)
+9. [Delivery times](#delivery-times-pro)
+10. [Outgoing webhooks](#outgoing-webhooks-pro)
+11. [Data sources (pull)](#data-sources-pull-pro)
+12. [Data exchange log](#data-exchange-log)
+13. [CSV export and import](#csv-export-and-import)
+14. [WP-CLI and system cron](#wp-cli-and-system-cron)
+15. [PHP API and hooks for adapters](#php-api-and-hooks-for-adapters)
+16. [Data reference](#data-reference)
+17. [Limitations and roadmap](#limitations-and-roadmap)
+18. [Polski – szybki start](#polski--szybki-start)
 
 ---
 
@@ -375,6 +376,34 @@ PUT /wp-json/wc/v3/products/123
 
 ---
 
+## Delivery times (Pro)
+
+**WooCommerce → Warehouses → Delivery times** sets, for every warehouse:
+
+| Field | Meaning |
+|---|---|
+| Dispatch time | Working days from the order to dispatch, `from – to`. `0` = the same day. Empty = the warehouse keeps its static *Shipping info* text. |
+| Order by | Cut-off hour. Orders placed later count from the next dispatch day. Empty = the whole day counts. |
+| Dispatch days | Weekdays the warehouse ships (default Monday–Friday). |
+| When out of stock | Dispatch time for backorders (the product allows them and the warehouse has no stock, or the cart holds more than the warehouse stock). Empty = the same as above. |
+| Courier | Working days from dispatch to the customer (Monday–Friday). Used for the estimated delivery date; empty = no date. |
+
+Days off: Polish public holidays (fixed ones, Easter Sunday and Monday, Pentecost, Corpus Christi and, from 2025, Christmas Eve) can be skipped, and the shop can add its own dates (stocktaking, company holiday). Neither dispatch nor delivery is counted on these days. Everything is counted in the shop's time zone (Settings → General).
+
+What customers see:
+
+- **Product page and tile picker**: the shipping text of every warehouse becomes e.g. *Ships today if you order by 14:00 · delivery Mon, 9 Nov*, *Ships tomorrow*, *Ships on Monday*, *Ships in 3–5 working days*. With the countdown enabled, a small script turns the first one into *Ships today – order within 2 h 15 min*. The page carries the texts for the next four days (`window.sellaiStockEta`, attribute `data-sellai-eta`), so a page served from a full-page cache still switches from "today" to "tomorrow" at the cut-off hour.
+- **Cart, mini cart, checkout** (classic and blocks): a *Delivery time* line under every item, counted for the quantity in the cart (more than the warehouse stock = backorder time).
+- **Order** (thank-you page, account, e-mails, wp-admin): *Planned dispatch* and *Estimated delivery* as dates, saved at checkout in the line item meta `_sellai_stock_eta` (`ship_from`, `ship_to`, `deliver_from`, `deliver_to`, `Y-m-d`).
+
+A different dispatch time for one product (e.g. a supplier that needs longer for it) is set in the product, in the warehouse table (*Dispatch time* column, also for each variation; a variation without its own value uses the parent product's).
+
+For developers:
+
+- `GET /wp-json/sell-ai-stock/v1/delivery/{product_id}?qty=1` (public, published products only) returns `warehouses[]` with `text`, `ship_from`, `ship_to`, `order_deadline` (ISO 8601 or `null`), `delivery_from`, `delivery_to`.
+- `apply_filters( 'sellai_stock_eta', null, $product_id, $warehouse_id, $qty )` returns the same data in PHP (one warehouse, or all keyed by ID when `$warehouse_id` is `''`); `null` when Pro is not active or the warehouse has no dispatch time.
+- Front-end: after rendering warehouse cards, the free plugin fires `document` event `sellai_stock_rendered` (`detail.root`); the Pro script refreshes the texts inside it.
+
 ## Outgoing webhooks (Pro)
 
 Configure endpoints under **WooCommerce → Warehouses → Webhooks**. Each endpoint has its own events, signing secret and active flag.
@@ -612,6 +641,8 @@ sellai_stock_get_cart_item_warehouse( $cart_item );    // warehouse ID of a cart
 | `sellai_stock_reduce_stock_on_order` | `$enabled, $order` | Per-order control of stock reduction |
 | `sellai_stock_sync_wc_stock` | `$sync, $product_id` | Disable syncing the WooCommerce stock with the warehouse total |
 | `sellai_stock_enqueue_assets` | `$needed` | Control where the front-end assets load |
+| `sellai_stock_public_entry` | `$entry, $product, $wh` | Public data of one warehouse of a product (selector, picker, cart). Change `shippingInfo`; set `shippingEta` (printed as `data-sellai-eta` next to the shipping text) |
+| `sellai_stock_eta` | `null, $product_id, $warehouse_id, $qty` | (Pro) Delivery time of a product: one warehouse, or all when `$warehouse_id` is `''` |
 | `sellai_stock_admin_tabs` | `$tabs, $dev_mode` | Add tabs to the plugin page (render on `sellai_stock_admin_tab_{slug}`) |
 | `sellai_stock_settings_defaults` / `sellai_stock_settings_sanitize` | `$defaults` / `$out, $input` | Add-on settings keys |
 | `sellai_stock_start_steps` | `$steps` | Add steps to the Start checklist |
@@ -634,6 +665,7 @@ sellai_stock_get_cart_item_warehouse( $cart_item );    // warehouse ID of a cart
 | `sellai_stock_start_notices` | — | Notices at the top of the Start tab |
 | `sellai_stock_api_endpoint_rows` | `$base` | Add rows to the endpoint list of the API tab |
 | `sellai_stock_rest_register_routes` | `$namespace` | Register adapter REST routes |
+| `sellai_stock_product_table_head` / `sellai_stock_product_table_cells` | `$product_id` / `$warehouse_id, $input_prefix, $product_id` | Extra columns in the product warehouse table |
 | `sellai_stock_before_sync` / `sellai_stock_after_sync` | `$items, $args` / `$response, $items, $args` | Around a batch |
 | `sellai_stock_item_synced` | `$product_id, $new, $old, $item, $args` | A product was updated by a sync |
 | `sellai_stock_product_saved` | `$product_id, $new, $old, $reason` | Any change (`admin`, `sync`, `order`, `restore`, `import`, `warehouse_removed`) |
