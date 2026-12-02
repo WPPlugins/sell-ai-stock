@@ -747,3 +747,16 @@
 	font-weight: 600;
 	vertical-align: middle;
 }
+
+/* Page title with the plugin icon */
+.sellai-stock-admin .sellai-stock-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.sellai-stock-admin .sellai-stock-logo {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	flex-shrink: 0;
+}

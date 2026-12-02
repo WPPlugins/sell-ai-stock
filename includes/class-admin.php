@@ -318,7 +318,7 @@ final class SellAI_Stock_Admin {
 		$tab = isset( $tabs[ $tab ] ) ? $tab : $default;
 		?>
 		<div class="wrap sellai-stock-admin">
-			<h1><?php esc_html_e( 'Sell.AI Stock – Warehouses & suppliers', 'sell-ai-stock' ); ?></h1>
+			<h1 class="sellai-stock-title"><img class="sellai-stock-logo" src="<?php echo esc_url( SELLAI_STOCK_URL . 'assets/images/icon.png' ); ?>" width="32" height="32" alt=""><?php esc_html_e( 'Sell.AI Stock – Warehouses & suppliers', 'sell-ai-stock' ); ?></h1>
 			<?php self::messages(); ?>
 			<nav class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $slug => $label ) : ?>

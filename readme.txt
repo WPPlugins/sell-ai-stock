@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.6
 WC tested up to: 11.3
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,10 @@ This plugin does not connect to any external service and sends no data anywhere.
 The "Data sources" tab links to the page of the Sell.AI Stock Pro add-on on trysellai.com; nothing is loaded from that site.
 
 == Changelog ==
+
+= 2.1.1 =
+* The plugin icon is shown next to the page title in the admin panel.
+* Tested with WordPress 7.2 and WooCommerce 11.3.
 
 = 2.1.0 =
 * Extension points for the delivery times of the Pro add-on: a filter for the public warehouse data of a product (shipping text) and extra columns in the product warehouse table.

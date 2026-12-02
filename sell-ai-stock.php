@@ -3,7 +3,7 @@
  * Plugin Name:       Sell.AI Stock – Multi-Warehouse & Suppliers for WooCommerce
  * Plugin URI:        https://trysellai.com/magazyny-woocommerce
  * Description:       Multiple warehouses and suppliers for WooCommerce: separate stock and price per warehouse, customer warehouse choice, one shipping package per warehouse and an authenticated sync API for ERP systems, Baselinker and other integrations.
- * Version:           2.1.0
+ * Version:           2.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -14,14 +14,14 @@
  * Text Domain:       sell-ai-stock
  * Domain Path:       /languages
  * WC requires at least: 7.6
- * WC tested up to:   11.2
+ * WC tested up to:   11.3
  *
  * @package SellAI_Stock
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SELLAI_STOCK_VERSION', '2.1.0' );
+define( 'SELLAI_STOCK_VERSION', '2.1.1' );
 define( 'SELLAI_STOCK_FILE', __FILE__ );
 define( 'SELLAI_STOCK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SELLAI_STOCK_URL', plugin_dir_url( __FILE__ ) );
